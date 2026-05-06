@@ -1,11 +1,11 @@
 import { ref, computed } from 'vue';
 
-// Shared reactive filter state across all components
-const selectedGender = ref('All'); // All, Men, Women, Children
-const selectedBrands = ref([]);    // e.g. ['Adidas', 'Nike']
-const selectedCategories = ref([]); // e.g. ['T-Shirts', 'Hoodies']
+
+const selectedGender = ref('All'); 
+const selectedBrands = ref([]);    
+const selectedCategories = ref([]);
 const searchQuery = ref('');
-const selectedBrandNav = ref(''); // for Brand nav pill
+const selectedBrandNav = ref(''); 
 
 export function useFilters() {
     const filterByGender = (gender) => {

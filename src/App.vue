@@ -1,5 +1,4 @@
-<script setup lang="ts">
-// import BannerComponent from '@/components/layout/BannerComponent.vue';
+<script setup>
 import HeaderComponent from '@/components/layout/HeaderComponent.vue';
 import NavbarComponent from '@/components/layout/NavbarComponent.vue';
 import FooterComponent from './components/layout/FooterComponent.vue';
@@ -11,7 +10,6 @@ import FooterComponent from './components/layout/FooterComponent.vue';
   <div class="header">
     <HeaderComponent/>
     <NavbarComponent/>
-    <!-- <BannerComponent/> -->
   </div>
 
   <main>

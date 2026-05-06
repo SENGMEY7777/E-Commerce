@@ -1,34 +1,33 @@
 <template>
   <div class="toast-container position-fixed bottom-0 end-0 p-4" style="z-index: 10000">
-    <div 
-      ref="toastElement" 
-      class="toast custom-toast border-0 shadow-lg" 
-      role="alert" 
-      aria-live="assertive" 
-      aria-atomic="true"
-    >
+    <div ref="toastElement" class="toast custom-toast border-0 shadow-lg" :class="`border-start-variant-${variant}`"
+      role="alert" aria-live="assertive" aria-atomic="true">
       <div class="d-flex align-items-center p-2">
-        <!-- Icon Section with dynamic color based on variant -->
+        <!-- Icon Section -->
         <div :class="['icon-box ms-2', `bg-${variant}-subtle text-${variant}`]">
-          <i v-if="variant === 'success'" class="bi bi-check-lg"></i>
-          <i v-else-if="variant === 'danger'" class="bi bi-x-lg"></i>
-          <i v-else class="bi bi-info-lg"></i>
+          <i v-if="variant === 'success'" class="bi bi-check-circle-fill"></i>
+          <i v-else-if="variant === 'danger'" class="bi bi-exclamation-octagon-fill"></i>
+          <i v-else-if="variant === 'warning'" class="bi bi-exclamation-triangle-fill"></i>
+          <i v-else class="bi bi-info-circle-fill"></i>
         </div>
 
-        <div class="toast-body fw-medium py-3 ps-3 pe-4 text-dark">
-          {{ message || 'Action completed successfully' }}
+        <div class="toast-body d-flex flex-column py-2 ps-3 pe-4">
+          <span class="fw-bold text-capitalize mb-0 text-dark-emphasis" style="font-size: 0.85rem;">
+            {{ variant }}
+          </span>
+          <span class="text-secondary" style="font-size: 0.9rem; line-height: 1.4;">
+            {{ message || 'Action completed successfully' }}
+          </span>
         </div>
 
-        <button 
-          type="button" 
-          class="btn-close me-2 m-auto shadow-none" 
-          data-bs-dismiss="toast" 
-          aria-label="Close"
-        ></button>
+        <button type="button" class="btn-close me-2 m-auto shadow-none" data-bs-dismiss="toast"
+          aria-label="Close"></button>
       </div>
-      
-      <!-- Progress Bar (Optional but looks cool) -->
-      <div class="toast-progress" :class="`bg-${variant}`"></div>
+
+      <!-- Animated Progress Bar -->
+      <div class="toast-progress-container">
+        <div class="toast-progress" :class="`bg-${variant}`"></div>
+      </div>
     </div>
   </div>
 </template>
@@ -39,7 +38,7 @@ import * as bootstrap from 'bootstrap';
 
 const props = defineProps({
   message: { type: String, default: '' },
-  variant: { type: String, default: 'success' } 
+  variant: { type: String, default: 'success' }
 });
 
 const toastElement = ref(null);
@@ -47,7 +46,7 @@ let toastInstance = null;
 
 onMounted(() => {
   toastInstance = new bootstrap.Toast(toastElement.value, {
-    delay: 4000 
+    delay: 4500 // Increased slightly for better readability
   });
 });
 
@@ -60,59 +59,82 @@ defineExpose({ show });
 
 <style scoped>
 .custom-toast {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-radius: 16px;
-  min-width: 300px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  min-width: 320px;
   overflow: hidden;
+  transition: all 0.3s ease;
 }
 
-.toast {
-  border-left: 5px solid black !important;
+/* Dynamic Border Colors */
+.border-start-variant-success {
+  border-left: 6px solid #198754 !important;
+}
+
+.border-start-variant-danger {
+  border-left: 6px solid #dc3545 !important;
+}
+
+.border-start-variant-info {
+  border-left: 6px solid #0dcaf0 !important;
+}
+
+.border-start-variant-warning {
+  border-left: 6px solid #ffc107 !important;
 }
 
 .icon-box {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  font-size: 1.2rem;
+  border-radius: 10px;
+  font-size: 1.3rem;
 }
 
-.toast-body {
-  font-size: 0.95rem;
-  letter-spacing: -0.01em;
-}
-
-/* Progress bar animation */
-.toast-progress {
-  height: 3px;
+/* Better Progress Bar Container */
+.toast-progress-container {
+  height: 4px;
   width: 100%;
+  background: rgba(0, 0, 0, 0.05);
   position: absolute;
   bottom: 0;
   left: 0;
-  opacity: 0.6;
 }
 
-/* Logic for progress animation when toast is shown */
+.toast-progress {
+  height: 100%;
+  width: 100%;
+  opacity: 0.8;
+}
+
 .toast.showing .toast-progress,
 .toast.show .toast-progress {
-  animation: progress 4s linear forwards;
+  animation: progress 4.5s linear forwards;
 }
 
 @keyframes progress {
-  from { width: 100%; }
-  to { width: 0%; }
+  from {
+    width: 100%;
+  }
+
+  to {
+    width: 0%;
+  }
 }
 
-/* Dark mode support (Optional) */
 @media (prefers-color-scheme: dark) {
   .custom-toast {
-    background: rgba(33, 37, 41, 0.95);
+    background: rgba(43, 48, 53, 0.98);
   }
-  .toast-body {
+
+  .text-secondary {
+    color: #adb5bd !important;
+  }
+
+  .text-dark-emphasis {
     color: #f8f9fa !important;
   }
 }

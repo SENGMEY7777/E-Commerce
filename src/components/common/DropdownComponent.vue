@@ -84,7 +84,7 @@
 
     </div>
 
-    <ToastMessage
+    <ToastMessage class="taostmessage"
         ref="toastRef"
         :message="toastMessage"
         :variant="toastVariant"
@@ -163,6 +163,11 @@ const confirmOrder = async () => {
 
 <style scoped>
 
+.taostmessage {
+    position: fixed;
+    top: 700px !important;
+    z-index: 9999;
+}
 
 .delete-item {
     display: flex;
